@@ -30,6 +30,7 @@ export const StyledProject = styled.div`
   }
 
   .project-demo {
+    z-index: 0;
     object-fit: cover;
     pointer-events: none;
     opacity: 0;
@@ -38,6 +39,7 @@ export const StyledProject = styled.div`
   }
 
   .project-shade {
+    z-index: 1;
     background-color: #111;
     pointer-events: none;
     opacity: 0;
@@ -45,7 +47,7 @@ export const StyledProject = styled.div`
   }
 
   .project-toggle {
-    z-index: 1;
+    z-index: 2;
     appearance: none;
     padding: 0;
     border: 0;
@@ -62,7 +64,8 @@ export const StyledProject = styled.div`
 
   .project-content {
     position: relative;
-    z-index: 1;
+    z-index: 3;
+    transform: translateZ(0);
     flex: 1;
     display: flex;
     flex-direction: column;
