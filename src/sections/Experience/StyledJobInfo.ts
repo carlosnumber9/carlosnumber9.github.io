@@ -25,13 +25,13 @@ export const StyledJobInfo = styled.a`
     opacity: 0;
   }
 
-  span {
+  span:not([data-language-text]) {
     color: lightgray;
   }
 
   h3,
   h4,
-  span {
+  span:not([data-language-text]) {
     margin: 0;
   }
 `;

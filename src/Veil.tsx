@@ -1,5 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import styled, { css } from 'styled-components';
+import { useLanguage } from './i18n/LanguageProvider';
+import {
+  VEIL_CORNER_SIZE,
+  VEIL_EXPANDED_SIZE,
+  VEIL_TRANSITION_MS,
+  VEIL_CORNER_DELAY_MS,
+  VEIL_CORNER_PAINT_DELAY_MS,
+  VEIL_CORNER_TRANSITION_MS,
+  VEIL_EASING,
+} from './veilMotion';
 
 type VeilTone = 'dark' | 'light';
 type VeilMode = 'veil' | 'reveal';
@@ -28,12 +38,6 @@ const DARK_VEIL_BACKDROP_FILTER =
   'invert(1) hue-rotate(180deg) saturate(0.78) brightness(1.05) contrast(0.72)';
 const LIGHT_VEIL_BACKDROP_FILTER =
   'contrast(1.39) brightness(0.95) saturate(1.28) hue-rotate(180deg) invert(1)';
-const VEIL_CORNER_SIZE = '82px';
-const VEIL_EXPANDED_SIZE = '220vmax';
-const VEIL_TRANSITION_MS = 720;
-const VEIL_CORNER_DELAY_MS = 500;
-const VEIL_CORNER_PAINT_DELAY_MS = 50;
-const VEIL_CORNER_TRANSITION_MS = 420;
 export const VEIL_THEME_APPLY_MS = VEIL_TRANSITION_MS;
 export const VEIL_INTERACTION_SETTLE_MS =
   VEIL_TRANSITION_MS +
@@ -84,9 +88,9 @@ export const StyledVeilLayer = styled.div<StyledVeilLayerProps>`
     $isSettled
       ? 'none'
       : css`
-          width ${VEIL_TRANSITION_MS}ms cubic-bezier(0.76, 0, 0.24, 1),
-          height ${VEIL_TRANSITION_MS}ms cubic-bezier(0.76, 0, 0.24, 1),
-          clip-path ${VEIL_TRANSITION_MS}ms cubic-bezier(0.76, 0, 0.24, 1)
+          width ${VEIL_TRANSITION_MS}ms ${VEIL_EASING},
+          height ${VEIL_TRANSITION_MS}ms ${VEIL_EASING},
+          clip-path ${VEIL_TRANSITION_MS}ms ${VEIL_EASING}
         `};
   will-change: width, height, clip-path;
 
@@ -105,7 +109,7 @@ export const StyledVeilLayer = styled.div<StyledVeilLayerProps>`
     transition: ${({ $isSettled }) =>
       $isSettled
         ? 'none'
-        : `width ${VEIL_TRANSITION_MS}ms cubic-bezier(0.76, 0, 0.24, 1)`};
+        : `width ${VEIL_TRANSITION_MS}ms ${VEIL_EASING}`};
   }
 `;
 
@@ -151,6 +155,7 @@ export const Veil = ({
   isTransitioning,
   onToggle,
 }: VeilProps) => {
+  const { t } = useLanguage();
   const [layers, setLayers] = useState<VeilLayer[]>([
     { id: 0, isExpanded: false, isVisible: true, tone: 'dark' },
   ]);
@@ -280,7 +285,9 @@ export const Veil = ({
       ))}
       <StyledVeilTrigger
         type="button"
-        aria-label={isDarkTheme ? 'Disable inverted veil' : 'Enable inverted veil'}
+        aria-label={t(
+          isDarkTheme ? 'Disable inverted veil' : 'Enable inverted veil',
+        )}
         aria-pressed={isDarkTheme}
         disabled={isTransitioning}
         onClick={onToggle}

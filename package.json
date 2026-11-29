@@ -19,7 +19,8 @@
     "start": "vite",
     "build": "npm run typecheck && vite build",
     "typecheck": "tsc --noEmit",
-    "test:routing": "node --experimental-strip-types --test tests/portfolioRoute.test.mjs"
+    "test:routing": "node --experimental-strip-types --test tests/portfolioRoute.test.mjs",
+    "test:i18n": "node --experimental-strip-types --test tests/locale.test.mjs tests/textMotion.test.mjs"
   },
   "eslintConfig": {
     "env": {

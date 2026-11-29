@@ -3,18 +3,8 @@ import { motion } from 'framer-motion';
 import { posts } from 'virtual:writing-posts';
 import type { SectionContentProps } from '../../declarations';
 import { StyledWriting } from './StyledWriting';
-
-const dateFormatter = new Intl.DateTimeFormat('en-GB', {
-  day: '2-digit',
-  month: 'short',
-  year: 'numeric',
-  timeZone: 'UTC',
-});
-
-const formatDate = (date: string) =>
-  dateFormatter.format(new Date(`${date}T00:00:00Z`));
-
-const getReadingTime = (minutes: number) => `${minutes} min read`;
+import { useLanguage } from '../../i18n/LanguageProvider';
+import { LanguageText } from '../../i18n/LanguageText';
 
 export const writingPosts = posts;
 
@@ -23,6 +13,19 @@ export const Writing: React.FC<SectionContentProps> = ({
   selectedPostSlug,
   onPostSelect,
 }) => {
+  const { locale, t } = useLanguage();
+  const dateFormatter = new Intl.DateTimeFormat(
+    locale === 'es' ? 'es-ES' : 'en-GB',
+    {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+      timeZone: 'UTC',
+    },
+  );
+  const formatDate = (date: string) =>
+    dateFormatter.format(new Date(`${date}T00:00:00Z`));
+  const getReadingTime = (minutes: number) => `${minutes} ${t('min read')}`;
   const articleTitleRef = useRef<HTMLHeadingElement>(null);
   const listButtonRefs = useRef(new Map<string, HTMLButtonElement>());
   const previousScrollTopRef = useRef(0);
@@ -66,7 +69,7 @@ export const Writing: React.FC<SectionContentProps> = ({
   };
 
   return (
-    <StyledWriting aria-label="Writing">
+    <StyledWriting aria-label={t('Writing')}>
       {selectedPost ? (
         <motion.article
           animate={{ opacity: 1 }}
@@ -76,21 +79,24 @@ export const Writing: React.FC<SectionContentProps> = ({
           transition={{ duration: 0.24, ease: 'easeInOut' }}
         >
           <button className="writing-back" onClick={closePost} type="button">
-            <span aria-hidden="true">←</span> Back to Writing
+            <span aria-hidden="true">←</span>{' '}
+            <LanguageText>{t('Back to Writing')}</LanguageText>
           </button>
 
           <header className="writing-article-header">
             <h2 lang={selectedPost.language} ref={articleTitleRef} tabIndex={-1}>
               {selectedPost.title}
             </h2>
-            <div className="writing-meta" lang="en">
+            <div className="writing-meta">
               <time dateTime={selectedPost.date}>
-                {formatDate(selectedPost.date)}
+                <LanguageText>{formatDate(selectedPost.date)}</LanguageText>
               </time>
               <span aria-hidden="true">·</span>
               <span>{selectedPost.language.toUpperCase()}</span>
               <span aria-hidden="true">·</span>
-              <span>{getReadingTime(selectedPost.readingMinutes)}</span>
+              <LanguageText>
+                {getReadingTime(selectedPost.readingMinutes)}
+              </LanguageText>
             </div>
           </header>
 
@@ -105,7 +111,8 @@ export const Writing: React.FC<SectionContentProps> = ({
             onClick={closePost}
             type="button"
           >
-            <span aria-hidden="true">←</span> Back to Writing
+            <span aria-hidden="true">←</span>{' '}
+            <LanguageText>{t('Back to Writing')}</LanguageText>
           </button>
         </motion.article>
       ) : (
@@ -119,16 +126,21 @@ export const Writing: React.FC<SectionContentProps> = ({
           <div className="writing-entries">
             {posts.map((post) => (
               <article className="writing-entry" key={post.slug}>
-                <div className="writing-meta" lang="en">
-                  <time dateTime={post.date}>{formatDate(post.date)}</time>
+                <div className="writing-meta">
+                  <time dateTime={post.date}>
+                    <LanguageText>{formatDate(post.date)}</LanguageText>
+                  </time>
                   <span aria-hidden="true">·</span>
                   <span>{post.language.toUpperCase()}</span>
                   <span aria-hidden="true">·</span>
-                  <span>{getReadingTime(post.readingMinutes)}</span>
+                  <LanguageText>
+                    {getReadingTime(post.readingMinutes)}
+                  </LanguageText>
                 </div>
                 <h3 lang={post.language}>
                   <button
-                    aria-label={`Read ${post.title}`}
+                    aria-label={`${t('Read')} ${post.title}`}
+                    lang={locale}
                     onClick={() => openPost(post.slug)}
                     ref={(element) => {
                       if (element) listButtonRefs.current.set(post.slug, element);
@@ -136,7 +148,7 @@ export const Writing: React.FC<SectionContentProps> = ({
                     }}
                     type="button"
                   >
-                    {post.title}
+                    <span lang={post.language}>{post.title}</span>
                   </button>
                 </h3>
                 <p lang={post.language}>{post.summary}</p>

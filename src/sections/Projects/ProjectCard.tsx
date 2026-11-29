@@ -5,12 +5,16 @@ import { faArrowUpRightFromSquare } from '@fortawesome/free-solid-svg-icons';
 import { faGithub } from '@fortawesome/free-brands-svg-icons';
 import type { Project } from './projectsList';
 import { StyledProject } from './StyledProject';
+import { useLanguage } from '../../i18n/LanguageProvider';
+import { LanguageText } from '../../i18n/LanguageText';
 
 interface ProjectCardProps {
   project: Project;
 }
 
 export const ProjectCard = ({ project }: ProjectCardProps) => {
+  const { t, localize } = useLanguage();
+  const repositoryLabel = `${t('Open')} ${project.name} ${t('on GitHub')}`;
   const cardRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const prefersReducedMotion = useReducedMotion();
@@ -113,7 +117,7 @@ export const ProjectCard = ({ project }: ProjectCardProps) => {
         <button
           className="project-toggle"
           type="button"
-          aria-label={`${areDetailsVisible ? 'Hide' : 'Show'} details for ${project.name}`}
+          aria-label={`${t(areDetailsVisible ? 'Hide details for' : 'Show details for')} ${project.name}`}
           aria-expanded={areDetailsVisible}
           aria-controls={contentId}
           onClick={(event) => {
@@ -136,7 +140,11 @@ export const ProjectCard = ({ project }: ProjectCardProps) => {
           <h3>{project.name}</h3>
         </div>
 
-        <p>{project.description || 'Personal showcase project.'}</p>
+        <p>
+          <LanguageText>
+            {localize(project.description || 'Personal showcase project.')}
+          </LanguageText>
+        </p>
 
         <div className="project-footer">
           <div className="project-tags">
@@ -147,8 +155,8 @@ export const ProjectCard = ({ project }: ProjectCardProps) => {
             href={project.url}
             target="_blank"
             rel="noreferrer"
-            aria-label={`Open ${project.name} on GitHub`}
-            title={`Open ${project.name} on GitHub`}
+            aria-label={repositoryLabel}
+            title={repositoryLabel}
           >
             <FontAwesomeIcon
               icon={faArrowUpRightFromSquare}

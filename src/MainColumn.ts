@@ -113,6 +113,12 @@ export const MainColumn = styled.div`
     padding: 24px 0;
   }
 
+  @media (width < 800px), (980px < width < 1100px) {
+    .content-stage {
+      padding-top: 82px;
+    }
+  }
+
   @media only screen and (min-width: 980px) {
     width: 980px;
   }

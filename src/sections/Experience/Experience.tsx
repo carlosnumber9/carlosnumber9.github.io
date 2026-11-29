@@ -10,11 +10,14 @@ import { useMediaQuery } from 'react-responsive';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faPlus } from '@fortawesome/free-solid-svg-icons';
 import classNames from 'classnames';
+import { useLanguage } from '../../i18n/LanguageProvider';
+import { LanguageText } from '../../i18n/LanguageText';
 
 const getFeatureURL = (text: string) =>
   `https://www.google.com/search?q=${text}`;
 
 export const Experience = () => {
+  const { localize } = useLanguage();
   const [selectedJob, setSelectedJob] = useState<string | null>(null);
   const hasHover = useMediaQuery({ query: '(hover: hover)' });
   return (
@@ -62,16 +65,20 @@ export const Experience = () => {
               {job.features.map((feature: string) => (
                 <StyledBadge key={`feature_${feature}`} className="feature">
                   <a href={getFeatureURL(feature)} target="_blank">
-                    {feature}
+                    <LanguageText>{localize(feature)}</LanguageText>
                   </a>
                 </StyledBadge>
               ))}
             </motion.div>}
             <StyledJobInfo href={job.url} target="_blank" className="info">
               <hr />
-              <span>{job.dates}</span>
+              <span>
+                <LanguageText>{localize(job.dates)}</LanguageText>
+              </span>
               <h3>{job.company}</h3>
-              <h4> {job.title}</h4>
+              <h4>
+                <LanguageText>{localize(job.title)}</LanguageText>
+              </h4>
               <hr />
             </StyledJobInfo>
           </StyledJob>

@@ -1,11 +1,19 @@
 import { faFileAlt } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { StyledFileButton } from './StyledFileButton';
+import { useLanguage } from '../../i18n/LanguageProvider';
 
-export const FileButton: React.FC = () => (
-  <StyledFileButton title="Download my CV in PDF format">
-    <a download="" href="/CV10_CarlosPinedoSanchez_EN.pdf">
-      <FontAwesomeIcon icon={faFileAlt} size="xl" className="file-icon" />
-    </a>
-  </StyledFileButton>
-);
+export const FileButton: React.FC = () => {
+  const { t } = useLanguage();
+  return (
+    <StyledFileButton title={t('Download my CV in PDF format')}>
+      <a
+        download=""
+        href="/CV10_CarlosPinedoSanchez_EN.pdf"
+        aria-label={t('Download my CV in PDF format')}
+      >
+        <FontAwesomeIcon icon={faFileAlt} size="xl" className="file-icon" />
+      </a>
+    </StyledFileButton>
+  );
+};

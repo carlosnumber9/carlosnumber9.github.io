@@ -1,4 +1,10 @@
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
+
+export const CONTACT_CARD_SURFACE = css`
+  border: 1px solid rgb(215 215 215 / 0.72);
+  background-color: rgb(255 255 255 / 0.34);
+  box-shadow: 0px 0px 6px 1px rgba(135, 135, 135, 0.5);
+`;
 
 export const StyledCard = styled.div`
   display: flex;
@@ -9,12 +15,7 @@ export const StyledCard = styled.div`
   padding: 8px 12px;
   width: fit-content;
   max-width: calc(100vw - 48px);
-  border: 1px solid rgb(215 215 215 / 0.72);
-  background-color: rgb(255 255 255 / 0.34);
-
-  -webkit-box-shadow: 0px 0px 6px 1px rgba(135, 135, 135, 0.5);
-  -moz-box-shadow: 0px 0px 6px 1px rgba(135, 135, 135, 0.5);
-  box-shadow: 0px 0px 6px 1px rgba(135, 135, 135, 0.5);
+  ${CONTACT_CARD_SURFACE}
 
   .contact-link {
     display: flex;

@@ -4,7 +4,7 @@ import { VEIL_INTERACTION_SETTLE_MS, VEIL_THEME_APPLY_MS } from './Veil';
 
 const PREFERS_DARK_QUERY = '(prefers-color-scheme: dark)';
 
-export const useVeilTheme = () => {
+export const useVeilTheme = (isInteractionBlocked = false) => {
   const [theme, setTheme] = useState<Theme>('light');
   const [veilLayerCount, setVeilLayerCount] = useState(0);
   const [isThemeTransitioning, setIsThemeTransitioning] = useState(false);
@@ -17,9 +17,16 @@ export const useVeilTheme = () => {
   const queuedThemeAnimationFrame = useRef<number | undefined>(undefined);
   const themeTimeout = useRef<number | undefined>(undefined);
   const interactionTimeout = useRef<number | undefined>(undefined);
+  const isInteractionBlockedRef = useRef(isInteractionBlocked);
+  isInteractionBlockedRef.current = isInteractionBlocked;
 
   const triggerVeilThemeTransition = useCallback(
     (nextTheme: Theme) => {
+      if (isInteractionBlockedRef.current) {
+        pendingTheme.current = nextTheme;
+        return;
+      }
+
       if (isThemeTransitioningRef.current) {
         if (transitionTargetTheme.current !== nextTheme) {
           pendingTheme.current = nextTheme;
@@ -62,6 +69,13 @@ export const useVeilTheme = () => {
     },
     [],
   );
+
+  useEffect(() => {
+    if (isInteractionBlocked || !pendingTheme.current) return;
+    const queuedTheme = pendingTheme.current;
+    pendingTheme.current = undefined;
+    triggerVeilThemeTransition(queuedTheme);
+  }, [isInteractionBlocked, triggerVeilThemeTransition]);
 
   const onVeilToggle = () => {
     isFollowingSystemTheme.current = false;

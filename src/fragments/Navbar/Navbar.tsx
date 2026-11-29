@@ -3,6 +3,7 @@ import { SECTIONS } from '../../constants';
 import { StyledNavbar } from './StyledNavbar';
 import { SectionButton } from './SectionButton';
 import { Section } from '../../declarations';
+import { useLanguage } from '../../i18n/LanguageProvider';
 
 interface Props {
   onSectionSelect: (section: Section) => void;
@@ -13,8 +14,9 @@ export const Navbar: React.FC<Props> = ({
   onSectionSelect,
   selectedSection,
 }) => {
+  const { t } = useLanguage();
   return (
-    <StyledNavbar aria-label="Portfolio sections">
+    <StyledNavbar aria-label={t('Portfolio sections')}>
       {SECTIONS.map((section) => (
         <SectionButton
           section={section}

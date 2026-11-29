@@ -1,10 +1,13 @@
 import { MainLayout } from './MainLayout';
 import './App.css';
+import { LanguageProvider } from './i18n/LanguageProvider';
 
 function App() {
   return (
     <div className="App">
-      <MainLayout />
+      <LanguageProvider>
+        <MainLayout />
+      </LanguageProvider>
     </div>
   );
 }

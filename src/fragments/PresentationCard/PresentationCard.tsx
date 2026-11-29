@@ -2,6 +2,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { StyledCard } from './StyledCard';
 import { faGithub, faLinkedin } from '@fortawesome/free-brands-svg-icons';
 import { faInbox, faMobile } from '@fortawesome/free-solid-svg-icons';
+import { useLanguage } from '../../i18n/LanguageProvider';
 
 const contactLinks = [
   {
@@ -28,20 +29,23 @@ const contactLinks = [
   },
 ];
 
-export const PresentationCard: React.FC = () => (
-  <StyledCard aria-label="Contact methods" role="navigation">
-    {contactLinks.map(({ href, icon, label, isExternal }) => (
-      <a
-        aria-label={label}
-        className="contact-link"
-        href={href}
-        key={href}
-        rel={isExternal ? 'noopener noreferrer' : undefined}
-        target={isExternal ? '_blank' : undefined}
-        title={label}
-      >
-        <FontAwesomeIcon icon={icon} className="contact-icon" />
-      </a>
-    ))}
-  </StyledCard>
-);
+export const PresentationCard: React.FC = () => {
+  const { t, localize } = useLanguage();
+  return (
+    <StyledCard aria-label={t('Contact methods')} role="navigation">
+      {contactLinks.map(({ href, icon, label, isExternal }) => (
+        <a
+          aria-label={localize(label)}
+          className="contact-link"
+          href={href}
+          key={href}
+          rel={isExternal ? 'noopener noreferrer' : undefined}
+          target={isExternal ? '_blank' : undefined}
+          title={localize(label)}
+        >
+          <FontAwesomeIcon icon={icon} className="contact-icon" />
+        </a>
+      ))}
+    </StyledCard>
+  );
+};

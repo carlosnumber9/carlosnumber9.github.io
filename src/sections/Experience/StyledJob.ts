@@ -14,7 +14,7 @@ export const StyledJob = styled.div`
   text-decoration: none;
   color: inherit;
 
-  span {
+  span:not([data-language-text]) {
     font-size: 0.85rem;
     margin-bottom: 2px;
   }
@@ -61,7 +61,7 @@ export const StyledJob = styled.div`
 
     h3,
     h4,
-    span {
+    span:not([data-language-text]) {
       margin-left: 10px;
     }
   }
@@ -86,12 +86,12 @@ export const StyledJob = styled.div`
 
     h3,
     h4,
-    span {
+    span:not([data-language-text]) {
       margin-right: 10px;
     }
   }
 
-  span {
+  span:not([data-language-text]) {
     color: lightgray;
   }
 
@@ -99,7 +99,7 @@ export const StyledJob = styled.div`
     &:hover {
       font-size: 110%;
 
-      span {
+      span:not([data-language-text]) {
         color: gray;
       }
 
@@ -117,7 +117,7 @@ export const StyledJob = styled.div`
       font-size: 110%;
       height: auto;
 
-      span {
+      span:not([data-language-text]) {
         color: gray;
       }
 

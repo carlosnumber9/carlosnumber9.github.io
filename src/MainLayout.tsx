@@ -11,10 +11,14 @@ import { Veil } from './Veil';
 import { useScrollCue } from './useScrollCue';
 import { useVeilTheme } from './useVeilTheme';
 import { usePortfolioNavigation } from './usePortfolioNavigation';
+import { LanguageSwitch } from './LanguageSwitch';
+import { useLanguage } from './i18n/LanguageProvider';
+import { LanguageText } from './i18n/LanguageText';
 
 const INITIAL_NAVIGATION_DELAY_MS = 500;
 
 export const MainLayout = () => {
+  const { t, isLanguageTransitioning } = useLanguage();
   const mainColumnRef = useRef<HTMLDivElement>(null);
   const {
     navigation,
@@ -31,7 +35,7 @@ export const MainLayout = () => {
     isDarkTheme,
     isThemeTransitioning,
     onVeilToggle,
-  } = useVeilTheme();
+  } = useVeilTheme(isLanguageTransitioning);
   const SelectedSection = selectedSection.component;
 
   useLayoutEffect(() => {
@@ -68,9 +72,11 @@ export const MainLayout = () => {
   return (
     <>
       <MainColumn data-veil-theme={theme} ref={mainColumnRef}>
-        <section className="hero-stage" aria-label="Presentation">
+        <section className="hero-stage" aria-label={t('Presentation')}>
           <h1 className="site-name">Carlos Pinedo Sánchez</h1>
-          <h3 className="site-subtitle">Frontend developer</h3>
+          <h3 className="site-subtitle">
+            <LanguageText>{t('Frontend developer')}</LanguageText>
+          </h3>
           <PresentationCard />
           <ScrollCue
             isVisible={isScrollCueVisible}
@@ -80,7 +86,7 @@ export const MainLayout = () => {
 
         <section
           className="content-stage"
-          aria-label="Portfolio sections"
+          aria-label={t('Portfolio sections')}
           ref={contentStageRef}
         >
           <Navbar
@@ -100,9 +106,10 @@ export const MainLayout = () => {
       <Veil
         layerCount={veilLayerCount}
         isDarkTheme={isDarkTheme}
-        isTransitioning={isThemeTransitioning}
+        isTransitioning={isThemeTransitioning || isLanguageTransitioning}
         onToggle={onVeilToggle}
       />
+      <LanguageSwitch disabled={isThemeTransitioning} />
       <FileButton />
     </>
   );

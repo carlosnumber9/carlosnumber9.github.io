@@ -1,6 +1,8 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { Section } from '../../../declarations';
 import { StyledSectionButton } from './StyledSectionButton';
+import { useLanguage } from '../../../i18n/LanguageProvider';
+import { LanguageText } from '../../../i18n/LanguageText';
 
 interface SectionButtonProps {
   section: Section;
@@ -12,16 +14,21 @@ export const SectionButton: React.FC<SectionButtonProps> = ({
   section,
   onClick,
   selected,
-}) => (
-  <StyledSectionButton
-    aria-label={section.name}
-    aria-pressed={selected}
-    selected={selected}
-    onClick={onClick}
-    title={section.name}
-    type="button"
-  >
-    <span className="navbar-item-title">{section.name}</span>
-    <FontAwesomeIcon className="section-icon" icon={section.icon} size="2xl" />
-  </StyledSectionButton>
-);
+}) => {
+  const { localize } = useLanguage();
+  return (
+    <StyledSectionButton
+      aria-label={localize(section.name)}
+      aria-pressed={selected}
+      selected={selected}
+      onClick={onClick}
+      title={localize(section.name)}
+      type="button"
+    >
+      <span className="navbar-item-title">
+        <LanguageText>{localize(section.name)}</LanguageText>
+      </span>
+      <FontAwesomeIcon className="section-icon" icon={section.icon} size="2xl" />
+    </StyledSectionButton>
+  );
+};
