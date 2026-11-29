@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { posts } from 'virtual:writing-posts';
 import type { SectionContentProps } from '../../declarations';
@@ -18,25 +18,31 @@ const getReadingTime = (minutes: number) => `${minutes} min read`;
 
 export const writingPosts = posts;
 
-export const Writing: React.FC<SectionContentProps> = ({ contentScrollRef }) => {
-  const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
+export const Writing: React.FC<SectionContentProps> = ({
+  contentScrollRef,
+  selectedPostSlug,
+  onPostSelect,
+}) => {
   const articleTitleRef = useRef<HTMLHeadingElement>(null);
   const listButtonRefs = useRef(new Map<string, HTMLButtonElement>());
   const previousScrollTopRef = useRef(0);
   const lastOpenedSlugRef = useRef<string | null>(null);
-  const shouldRestoreScrollRef = useRef(false);
-  const selectedPost = posts.find((post) => post.slug === selectedSlug);
+  const previousSelectedSlugRef = useRef<string | null>(null);
+  const selectedPost = posts.find((post) => post.slug === selectedPostSlug);
 
   useLayoutEffect(() => {
     const scrollContainer = contentScrollRef.current;
+    const previousSelectedSlug = previousSelectedSlugRef.current;
+    previousSelectedSlugRef.current = selectedPost?.slug ?? null;
 
     if (selectedPost) {
+      lastOpenedSlugRef.current = selectedPost.slug;
       scrollContainer?.scrollTo({ top: 0, behavior: 'auto' });
       articleTitleRef.current?.focus({ preventScroll: true });
       return;
     }
 
-    if (!shouldRestoreScrollRef.current) return;
+    if (!previousSelectedSlug) return;
 
     const lastOpenedSlug = lastOpenedSlugRef.current;
     if (lastOpenedSlug) {
@@ -47,18 +53,16 @@ export const Writing: React.FC<SectionContentProps> = ({ contentScrollRef }) => 
       top: previousScrollTopRef.current,
       behavior: 'auto',
     });
-    shouldRestoreScrollRef.current = false;
   }, [contentScrollRef, selectedPost]);
 
   const openPost = (slug: string) => {
     previousScrollTopRef.current = contentScrollRef.current?.scrollTop ?? 0;
     lastOpenedSlugRef.current = slug;
-    setSelectedSlug(slug);
+    onPostSelect(slug);
   };
 
   const closePost = () => {
-    shouldRestoreScrollRef.current = true;
-    setSelectedSlug(null);
+    onPostSelect(null);
   };
 
   return (
@@ -68,9 +72,9 @@ export const Writing: React.FC<SectionContentProps> = ({ contentScrollRef }) => 
           animate={{ opacity: 1 }}
           className="writing-detail"
           initial={{ opacity: 0 }}
-        key={selectedPost.slug}
-        transition={{ duration: 0.24, ease: 'easeInOut' }}
-      >
+          key={selectedPost.slug}
+          transition={{ duration: 0.24, ease: 'easeInOut' }}
+        >
           <button className="writing-back" onClick={closePost} type="button">
             <span aria-hidden="true">←</span> Back to Writing
           </button>

@@ -3,6 +3,8 @@ import type { ComponentType, RefObject } from 'react';
 
 export interface SectionContentProps {
   contentScrollRef: RefObject<HTMLElement | null>;
+  selectedPostSlug: string | null;
+  onPostSelect: (slug: string | null) => void;
 }
 
 export interface Section {
