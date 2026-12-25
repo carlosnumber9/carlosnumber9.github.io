@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { posts } from 'virtual:writing-posts';
 import type { SectionContentProps } from '../../declarations';
 import { StyledWriting } from './StyledWriting';

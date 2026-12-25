@@ -4,7 +4,7 @@ import { ProjectCard } from './ProjectCard';
 import { useProjectVeilClip } from './useProjectVeilClip';
 import { DEFAULT_FLEX_CONTAINER_STYLES } from '../../constants';
 import type { SectionContentProps } from '../../declarations';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'motion/react';
 
 export const Projects = ({ contentScrollRef }: SectionContentProps) => {
   const projectsRef = useRef<HTMLDivElement>(null);

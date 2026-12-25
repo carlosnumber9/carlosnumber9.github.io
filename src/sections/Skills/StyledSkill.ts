@@ -1,7 +1,7 @@
 import styled from 'styled-components';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 
-export const StyledSkillsList = styled(motion.div)`
+const SkillsList = styled.div`
   position: relative;
   z-index: 901;
 
@@ -10,6 +10,8 @@ export const StyledSkillsList = styled(motion.div)`
     z-index: 1;
   }
 `;
+
+export const StyledSkillsList = motion.create(SkillsList);
 
 export const StyledSkill = styled.span`
   position: relative;

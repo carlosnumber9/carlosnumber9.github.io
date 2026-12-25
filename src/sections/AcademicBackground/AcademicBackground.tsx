@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'motion/react';
 import { DEFAULT_FLEX_CONTAINER_STYLES } from '../../constants';
 import { eras } from './eras';
 import { StyledEra } from './StyledEra';

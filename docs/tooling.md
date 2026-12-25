@@ -27,6 +27,16 @@ previous content-based widths instead of adopting v7's fixed-width default.
 Interactive icons are decorative inside named links or buttons; the Experience
 details action uses a keyboard-accessible button rather than a clickable SVG.
 
+## Animation
+
+Motion 15 is a runtime dependency imported through `motion/react`. The styled
+Skills list is passed to `motion.create` so Styled Components owns DOM prop
+forwarding. No extra prop-validation dependency or React Compiler is needed.
+
+Motion 15 makes exiting presence children inert. Focus and click behavior during
+exit should be checked when changing navigation or adding interactive animations.
+The theme veil and translated text keep their independent native animations.
+
 ## Lint
 
 ESLint 10 uses flat configuration, TypeScript ESLint, ESLint React, and the

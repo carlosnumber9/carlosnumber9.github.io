@@ -1,7 +1,7 @@
 import { DEFAULT_FLEX_CONTAINER_STYLES } from '../../constants';
 import { StyledSkill, StyledSkillsList } from './StyledSkill';
 import { skills } from './skillsList';
-import { AnimatePresence } from 'framer-motion';
+import { AnimatePresence } from 'motion/react';
 
 export const Skills: React.FC = () => {
   return (

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'motion/react';
 import { Job } from '../../declarations';
 import { StyledJobInfo } from './StyledJobInfo';
 import { Timeline } from './TimeLine';
