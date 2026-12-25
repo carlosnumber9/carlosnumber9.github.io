@@ -1,8 +1,6 @@
 import styled from 'styled-components';
 
 export const StyledJob = styled.div`
-  @import url('https://fonts.googleapis.com/css2?family=Oxygen&display=swap');
-
   width: 100%;
   max-height: 120px;
 

@@ -37,6 +37,14 @@ Motion 15 makes exiting presence children inert. Focus and click behavior during
 exit should be checked when changing navigation or adding interactive animations.
 The theme veil and translated text keep their independent native animations.
 
+## Font delivery
+
+Oxygen is served locally through the locked `@fontsource/oxygen` package under
+the SIL Open Font License. The single entry-point import loads weight 400,
+matching the previous Google Fonts request, with `font-display: swap`.
+There are no runtime Google Fonts requests or nested font imports in styled
+components. `public/licenses/oxygen.txt` includes the license in the deployed site.
+
 ## Lint
 
 ESLint 10 uses flat configuration, TypeScript ESLint, ESLint React, and the
