@@ -1,7 +1,7 @@
 import styled, { css } from 'styled-components';
 
 interface Props {
-  selected: boolean;
+  $selected: boolean;
 }
 
 export const StyledSectionButton = styled.button<Props>`
@@ -24,8 +24,8 @@ export const StyledSectionButton = styled.button<Props>`
     color: inherit;
   }
 
-  ${({ selected }) =>
-    selected &&
+  ${({ $selected }) =>
+    $selected &&
     css`
       z-index: 2;
     `}
@@ -44,8 +44,8 @@ export const StyledSectionButton = styled.button<Props>`
       display: unset;
     }
 
-    ${({ selected }) =>
-      selected &&
+    ${({ $selected }) =>
+      $selected &&
       css`
         box-shadow:
           1em 0 1em -1em rgba(0, 0, 0, 0.5),
@@ -69,8 +69,8 @@ export const StyledSectionButton = styled.button<Props>`
       display: none;
     }
 
-    ${({ selected }) =>
-      selected &&
+    ${({ $selected }) =>
+      $selected &&
       css`
         box-shadow: inset 0 -2px currentColor;
       `}

@@ -20,7 +20,7 @@ export const SectionButton: React.FC<SectionButtonProps> = ({
     <StyledSectionButton
       aria-label={localize(section.name)}
       aria-pressed={selected}
-      selected={selected}
+      $selected={selected}
       onClick={onClick}
       title={localize(section.name)}
       type="button"
