@@ -79,7 +79,7 @@
     "remark-rehype": "^11.1.2",
     "typescript": "^5.9.3",
     "unified": "^11.0.5",
-    "vite": "^6.4.2",
+    "vite": "^6.4.6",
     "yaml": "^2.9.0"
   }
 }
