@@ -14,6 +14,11 @@ Run `npm run format:check` to check formatting or `npm run format` to apply it.
 See [tooling decisions](docs/tooling.md) for compatibility constraints and
 intentional lint exceptions.
 
+Every push and pull request runs dependency auditing, formatting, lint, tests
+and a production build. Only successful builds on `master` deploy to GitHub
+Pages. Dependabot proposes weekly npm and pinned GitHub Actions updates.
+TypeScript 6.1+ and Node type majors are held for explicit compatibility review.
+
 ## Shareable URLs
 
 Link to a tab with `?section=experience`, `?section=academic-background`,
