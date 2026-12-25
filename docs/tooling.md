@@ -19,6 +19,14 @@ This target is not a promise to polyfill browser APIs or all CSS features.
 The Writing plugin declares its generated module as JavaScript and uses the
 client environment's module graph and hot channel for Markdown changes.
 
+## Icons
+
+Font Awesome core and the used solid and brand packs share major 7. The unused
+regular pack is removed. Icons explicitly use `widthAuto` to preserve their
+previous content-based widths instead of adopting v7's fixed-width default.
+Interactive icons are decorative inside named links or buttons; the Experience
+details action uses a keyboard-accessible button rather than a clickable SVG.
+
 ## Lint
 
 ESLint 10 uses flat configuration, TypeScript ESLint, ESLint React, and the

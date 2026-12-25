@@ -29,6 +29,7 @@ export const SectionButton: React.FC<SectionButtonProps> = ({
         <LanguageText>{localize(section.name)}</LanguageText>
       </span>
       <FontAwesomeIcon
+        widthAuto
         className="section-icon"
         icon={section.icon}
         size="2xl"

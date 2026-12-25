@@ -17,7 +17,7 @@ const getFeatureURL = (text: string) =>
   `https://www.google.com/search?q=${text}`;
 
 export const Experience = () => {
-  const { localize } = useLanguage();
+  const { localize, t } = useLanguage();
   const [selectedJob, setSelectedJob] = useState<string | null>(null);
   const hasHover = useMediaQuery({ query: '(hover: hover)' });
   return (
@@ -38,7 +38,10 @@ export const Experience = () => {
         {jobs.map((job: Job) => (
           <StyledJob key={job.id}>
             {!hasHover && selectedJob !== job.id && (
-              <div
+              <button
+                type="button"
+                aria-label={`${t('Show details for')} ${job.company}`}
+                onClick={() => setSelectedJob(job.id)}
                 style={{
                   width: '50%',
                   display: 'flex',
@@ -48,12 +51,12 @@ export const Experience = () => {
                 className="plus"
               >
                 <FontAwesomeIcon
+                  widthAuto
                   icon={faPlus}
                   size="6x"
                   className="plus-icon"
-                  onClick={() => setSelectedJob(job.id)}
                 />
-              </div>
+              </button>
             )}
             {(hasHover || selectedJob === job.id) && (
               <motion.div

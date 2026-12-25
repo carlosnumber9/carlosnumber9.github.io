@@ -36,6 +36,19 @@ export const StyledJob = styled.div`
     transition: all 0.1s ease-in-out;
   }
 
+  .plus {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .plus:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+  }
+
   &:nth-child(odd) {
     align-self: flex-start;
     justify-content: flex-end;

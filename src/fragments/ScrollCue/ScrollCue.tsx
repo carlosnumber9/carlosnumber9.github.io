@@ -23,7 +23,7 @@ export const ScrollCue: React.FC<ScrollCueProps> = ({ isVisible, onClick }) => {
           transition={{ duration: 0.3, ease: 'easeIn' }}
           type="button"
         >
-          <FontAwesomeIcon icon={faAnglesDown} size="2xl" />
+          <FontAwesomeIcon widthAuto icon={faAnglesDown} size="2xl" />
         </motion.button>
       )}
     </AnimatePresence>

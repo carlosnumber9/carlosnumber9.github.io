@@ -43,7 +43,7 @@ export const PresentationCard: React.FC = () => {
           target={isExternal ? '_blank' : undefined}
           title={localize(label)}
         >
-          <FontAwesomeIcon icon={icon} className="contact-icon" />
+          <FontAwesomeIcon widthAuto icon={icon} className="contact-icon" />
         </a>
       ))}
     </StyledCard>

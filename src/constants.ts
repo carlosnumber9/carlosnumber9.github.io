@@ -3,7 +3,7 @@ import {
   faBriefcase,
   faLaptopCode,
   faPenNib,
-  faProjectDiagram,
+  faDiagramProject,
 } from '@fortawesome/free-solid-svg-icons';
 import {
   AcademicBackground,
@@ -32,7 +32,7 @@ export const SECTIONS: Section[] = [
   {
     id: 'projects',
     name: 'Projects',
-    icon: faProjectDiagram,
+    icon: faDiagramProject,
     component: Projects,
   },
   ...(writingPosts.length > 0

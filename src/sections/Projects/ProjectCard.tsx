@@ -135,7 +135,7 @@ export const ProjectCard = ({ project }: ProjectCardProps) => {
       >
         <div className="project-heading">
           <span className="project-icon">
-            <FontAwesomeIcon icon={faGithub} />
+            <FontAwesomeIcon widthAuto icon={faGithub} />
           </span>
           <h3>{project.name}</h3>
         </div>
@@ -159,6 +159,7 @@ export const ProjectCard = ({ project }: ProjectCardProps) => {
             title={repositoryLabel}
           >
             <FontAwesomeIcon
+              widthAuto
               icon={faArrowUpRightFromSquare}
               size="sm"
               className="repo-icon"

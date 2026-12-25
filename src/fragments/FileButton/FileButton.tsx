@@ -1,4 +1,4 @@
-import { faFileAlt } from '@fortawesome/free-solid-svg-icons';
+import { faFileLines } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { StyledFileButton } from './StyledFileButton';
 import { useLanguage } from '../../i18n/LanguageProvider';
@@ -12,7 +12,12 @@ export const FileButton: React.FC = () => {
         href="/CV10_CarlosPinedoSanchez_EN.pdf"
         aria-label={t('Download my CV in PDF format')}
       >
-        <FontAwesomeIcon icon={faFileAlt} size="xl" className="file-icon" />
+        <FontAwesomeIcon
+          widthAuto
+          icon={faFileLines}
+          size="xl"
+          className="file-icon"
+        />
       </a>
     </StyledFileButton>
   );
