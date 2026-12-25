@@ -17,3 +17,6 @@ Writing is generated from Markdown files during development and production build
 The build rejects missing or unknown frontmatter fields, invalid dates, invalid slugs, duplicate slugs, and empty bodies. Raw HTML and images are not supported in v1. External links open in a new tab. Fenced code blocks are highlighted when they declare a supported language.
 
 When no publishable Markdown files exist, the Writing navbar entry stays hidden.
+
+Run `npm test` to validate frontmatter, Markdown rendering, sanitization, reading
+time, and the development reload hooks.
