@@ -266,15 +266,16 @@ const registerContentReload = (
   server: ViteDevServer,
   contentDirectory: string,
 ) => {
+  const client = server.environments.client;
   const reload = (filePath: string) => {
     if (!isWritingMarkdownFile(contentDirectory, filePath)) return;
 
-    const virtualModule = server.moduleGraph.getModuleById(
+    const virtualModule = client.moduleGraph.getModuleById(
       RESOLVED_VIRTUAL_MODULE_ID,
     );
-    if (virtualModule) server.moduleGraph.invalidateModule(virtualModule);
+    if (virtualModule) client.moduleGraph.invalidateModule(virtualModule);
 
-    server.ws.send({ type: 'full-reload', path: '*' });
+    client.hot.send({ type: 'full-reload', path: '*' });
   };
 
   server.watcher.add(contentDirectory);
@@ -306,7 +307,10 @@ export const writingManifestPlugin = (): Plugin => {
       );
       manifest.files.forEach((filePath) => this.addWatchFile(filePath));
 
-      return `export const posts = ${JSON.stringify(manifest.posts)};`;
+      return {
+        code: `export const posts = ${JSON.stringify(manifest.posts)};`,
+        moduleType: 'js',
+      };
     },
     configureServer(server) {
       registerContentReload(server, contentDirectory);

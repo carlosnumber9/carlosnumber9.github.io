@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
-import { mkdtemp, mkdir, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, mkdir, realpath, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
+import { createServer } from 'vite';
 import { writingManifestPlugin } from '../build/writingManifestPlugin.ts';
 
 const postSource = (body = 'Article body.', fields = {}) => {
@@ -20,7 +21,9 @@ const postSource = (body = 'Article body.', fields = {}) => {
 };
 
 const createFixture = async (t) => {
-  const root = await mkdtemp(path.join(tmpdir(), 'portfolio-writing-'));
+  const root = await realpath(
+    await mkdtemp(path.join(tmpdir(), 'portfolio-writing-')),
+  );
   t.after(() => rm(root, { recursive: true, force: true }));
   const contentDirectory = path.join(root, 'src/content/blog');
   await mkdir(contentDirectory, { recursive: true });
@@ -210,14 +213,18 @@ test('adding, changing and deleting Markdown invalidates the virtual module and 
   const module = { id: '\0virtual:writing-posts' };
   plugin.configureServer({
     watcher,
-    moduleGraph: {
-      getModuleById: (id) => {
-        assert.equal(id, module.id);
-        return module;
+    environments: {
+      client: {
+        moduleGraph: {
+          getModuleById: (id) => {
+            assert.equal(id, module.id);
+            return module;
+          },
+          invalidateModule: (value) => invalidatedModules.push(value),
+        },
+        hot: { send: (message) => messages.push(message) },
       },
-      invalidateModule: (value) => invalidatedModules.push(value),
     },
-    ws: { send: (message) => messages.push(message) },
   });
   assert.deepEqual(watchedDirectories, [contentDirectory]);
   for (const event of ['add', 'change', 'unlink']) {
@@ -230,4 +237,39 @@ test('adding, changing and deleting Markdown invalidates the virtual module and 
     messages,
     Array.from({ length: 3 }, () => ({ type: 'full-reload', path: '*' })),
   );
+});
+
+test('Vite serves and refreshes the generated module in its real client environment', async (t) => {
+  const { writePost, contentDirectory } = await createFixture(t);
+  const root = path.resolve(contentDirectory, '../../..');
+  await writePost('integration.md', postSource('Original content.'));
+  const server = await createServer({
+    root,
+    configFile: false,
+    plugins: [writingManifestPlugin()],
+    logLevel: 'silent',
+    server: { middlewareMode: true, ws: false, watch: null },
+  });
+  try {
+    assert.equal(server.config.root, root);
+    const url = 'virtual:writing-posts';
+    const initial = await server.transformRequest(url);
+    assert.match(initial.code, /Original content/);
+    await writePost('integration.md', postSource('Changed content.'));
+    server.watcher.emit(
+      'change',
+      path.join(contentDirectory, 'integration.md'),
+    );
+    assert.equal(
+      server.environments.client.moduleGraph.getModuleById(
+        '\0virtual:writing-posts',
+      ).transformResult,
+      null,
+    );
+    const updated = await server.transformRequest(url);
+    assert.match(updated.code, /Changed content/);
+    assert.doesNotMatch(updated.code, /Original content/);
+  } finally {
+    await server.close();
+  }
 });

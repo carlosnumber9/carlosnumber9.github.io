@@ -6,6 +6,19 @@ Node.js 24.22.3 and npm 11.19.1 are the reproducible development and CI baseline
 The Node types follow the runtime's major. Native type stripping runs the tests;
 it does not replace the production TypeScript check.
 
+## Browser and bundler targets
+
+Vite 8 uses Rolldown, Oxc and Lightning CSS. The React plugin does not need
+Babel configuration or React Compiler dependencies for this application.
+
+The explicit production JavaScript targets are Chrome 111, Edge 111,
+Firefox 114 and Safari 16.4, matching Vite 8's Baseline Widely Available
+defaults. The former Browserslist queries did not configure Vite's output.
+This target is not a promise to polyfill browser APIs or all CSS features.
+
+The Writing plugin declares its generated module as JavaScript and uses the
+client environment's module graph and hot channel for Markdown changes.
+
 ## Lint
 
 ESLint 10 uses flat configuration, TypeScript ESLint, ESLint React, and the
