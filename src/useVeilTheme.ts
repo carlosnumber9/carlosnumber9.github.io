@@ -20,55 +20,52 @@ export const useVeilTheme = (isInteractionBlocked = false) => {
   const isInteractionBlockedRef = useRef(isInteractionBlocked);
   isInteractionBlockedRef.current = isInteractionBlocked;
 
-  const triggerVeilThemeTransition = useCallback(
-    (nextTheme: Theme) => {
-      if (isInteractionBlockedRef.current) {
+  const triggerVeilThemeTransition = useCallback((nextTheme: Theme) => {
+    if (isInteractionBlockedRef.current) {
+      pendingTheme.current = nextTheme;
+      return;
+    }
+
+    if (isThemeTransitioningRef.current) {
+      if (transitionTargetTheme.current !== nextTheme) {
         pendingTheme.current = nextTheme;
-        return;
       }
 
-      if (isThemeTransitioningRef.current) {
-        if (transitionTargetTheme.current !== nextTheme) {
-          pendingTheme.current = nextTheme;
-        }
+      return;
+    }
 
-        return;
+    if (themeRef.current === nextTheme) {
+      pendingTheme.current = undefined;
+      return;
+    }
+
+    isThemeTransitioningRef.current = true;
+    transitionTargetTheme.current = nextTheme;
+    setIsThemeTransitioning(true);
+    setVeilLayerCount((currentLayerCount) => currentLayerCount + 1);
+
+    const themeDelay = nextTheme === 'light' ? 0 : VEIL_THEME_APPLY_MS;
+
+    themeTimeout.current = window.setTimeout(() => {
+      themeRef.current = nextTheme;
+      setTheme(nextTheme);
+    }, themeDelay);
+
+    interactionTimeout.current = window.setTimeout(() => {
+      isThemeTransitioningRef.current = false;
+      transitionTargetTheme.current = undefined;
+      setIsThemeTransitioning(false);
+
+      const queuedTheme = pendingTheme.current;
+      pendingTheme.current = undefined;
+
+      if (queuedTheme) {
+        queuedThemeAnimationFrame.current = window.requestAnimationFrame(() => {
+          triggerVeilThemeTransition(queuedTheme);
+        });
       }
-
-      if (themeRef.current === nextTheme) {
-        pendingTheme.current = undefined;
-        return;
-      }
-
-      isThemeTransitioningRef.current = true;
-      transitionTargetTheme.current = nextTheme;
-      setIsThemeTransitioning(true);
-      setVeilLayerCount((currentLayerCount) => currentLayerCount + 1);
-
-      const themeDelay = nextTheme === 'light' ? 0 : VEIL_THEME_APPLY_MS;
-
-      themeTimeout.current = window.setTimeout(() => {
-        themeRef.current = nextTheme;
-        setTheme(nextTheme);
-      }, themeDelay);
-
-      interactionTimeout.current = window.setTimeout(() => {
-        isThemeTransitioningRef.current = false;
-        transitionTargetTheme.current = undefined;
-        setIsThemeTransitioning(false);
-
-        const queuedTheme = pendingTheme.current;
-        pendingTheme.current = undefined;
-
-        if (queuedTheme) {
-          queuedThemeAnimationFrame.current = window.requestAnimationFrame(() => {
-            triggerVeilThemeTransition(queuedTheme);
-          });
-        }
-      }, VEIL_INTERACTION_SETTLE_MS);
-    },
-    [],
-  );
+    }, VEIL_INTERACTION_SETTLE_MS);
+  }, []);
 
   useEffect(() => {
     if (isInteractionBlocked || !pendingTheme.current) return;
@@ -94,7 +91,9 @@ export const useVeilTheme = (isInteractionBlocked = false) => {
     };
 
     if (document.readyState === 'complete') {
-      const animationFrame = window.requestAnimationFrame(triggerInitialDarkVeil);
+      const animationFrame = window.requestAnimationFrame(
+        triggerInitialDarkVeil,
+      );
 
       return () => {
         window.cancelAnimationFrame(animationFrame);

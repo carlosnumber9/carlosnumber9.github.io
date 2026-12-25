@@ -47,10 +47,7 @@ const writingSanitizeSchema: typeof defaultSchema = {
       ...(defaultSchema.attributes?.code ?? []),
       ['className', 'hljs', /^language-/],
     ],
-    span: [
-      ...(defaultSchema.attributes?.span ?? []),
-      ['className', /^hljs-/],
-    ],
+    span: [...(defaultSchema.attributes?.span ?? []), ['className', /^hljs-/]],
     ul: [
       ...(defaultSchema.attributes?.ul ?? []),
       ['className', 'contains-task-list'],
@@ -78,7 +75,9 @@ const getRelativeFileName = (root: string, filePath: string) =>
   path.relative(root, filePath) || filePath;
 
 const fail = (root: string, filePath: string, message: string): never => {
-  throw new Error(`[writing] ${getRelativeFileName(root, filePath)}: ${message}`);
+  throw new Error(
+    `[writing] ${getRelativeFileName(root, filePath)}: ${message}`,
+  );
 };
 
 const isPlainRecord = (value: unknown): value is Record<string, unknown> =>
@@ -111,14 +110,20 @@ const assertValidDate = (root: string, filePath: string, value: string) => {
   }
 
   const [, year, month, day] = match;
-  const parsedDate = new Date(Date.UTC(Number(year), Number(month) - 1, Number(day)));
+  const parsedDate = new Date(
+    Date.UTC(Number(year), Number(month) - 1, Number(day)),
+  );
 
   if (
     parsedDate.getUTCFullYear() !== Number(year) ||
     parsedDate.getUTCMonth() !== Number(month) - 1 ||
     parsedDate.getUTCDate() !== Number(day)
   ) {
-    fail(root, filePath, `frontmatter field "date" is not a valid date: ${value}`);
+    fail(
+      root,
+      filePath,
+      `frontmatter field "date" is not a valid date: ${value}`,
+    );
   }
 };
 
@@ -146,11 +151,16 @@ const parseFrontmatter = (
   }
 
   const unknownFields = Object.keys(value).filter(
-    (field) => !REQUIRED_FIELDS.includes(field as (typeof REQUIRED_FIELDS)[number]),
+    (field) =>
+      !REQUIRED_FIELDS.includes(field as (typeof REQUIRED_FIELDS)[number]),
   );
 
   if (unknownFields.length > 0) {
-    fail(root, filePath, `unsupported frontmatter field: ${unknownFields.join(', ')}`);
+    fail(
+      root,
+      filePath,
+      `unsupported frontmatter field: ${unknownFields.join(', ')}`,
+    );
   }
 
   const title = readRequiredString(root, filePath, value, 'title');
@@ -193,7 +203,10 @@ const compilePost = async (
   const source = await fs.readFile(filePath, 'utf8');
   const { body, frontmatter } = parseFrontmatter(root, filePath, source);
   const markdownTree = markdownProcessor.parse(body);
-  const wordCount = toString(markdownTree).trim().split(/\s+/u).filter(Boolean).length;
+  const wordCount = toString(markdownTree)
+    .trim()
+    .split(/\s+/u)
+    .filter(Boolean).length;
   const transformedTree = await markdownProcessor.run(markdownTree);
   const html = markdownProcessor.stringify(transformedTree);
 
@@ -209,12 +222,16 @@ const buildWritingManifest = async (
   root: string,
   contentDirectory: string,
 ): Promise<WritingManifest> => {
-  const directoryEntries = await fs.readdir(contentDirectory, { withFileTypes: true });
+  const directoryEntries = await fs.readdir(contentDirectory, {
+    withFileTypes: true,
+  });
   const files = directoryEntries
     .filter((entry) => entry.isFile() && path.extname(entry.name) === '.md')
     .map((entry) => path.join(contentDirectory, entry.name))
     .sort();
-  const posts = await Promise.all(files.map((filePath) => compilePost(root, filePath)));
+  const posts = await Promise.all(
+    files.map((filePath) => compilePost(root, filePath)),
+  );
   const seenSlugs = new Map<string, string>();
 
   posts.forEach((post, index) => {
@@ -232,15 +249,18 @@ const buildWritingManifest = async (
     seenSlugs.set(normalizedSlug, files[index]);
   });
 
-  posts.sort((left, right) =>
-    right.date.localeCompare(left.date) || left.slug.localeCompare(right.slug),
+  posts.sort(
+    (left, right) =>
+      right.date.localeCompare(left.date) ||
+      left.slug.localeCompare(right.slug),
   );
 
   return { files, posts };
 };
 
 const isWritingMarkdownFile = (contentDirectory: string, filePath: string) =>
-  path.dirname(filePath) === contentDirectory && path.extname(filePath) === '.md';
+  path.dirname(filePath) === contentDirectory &&
+  path.extname(filePath) === '.md';
 
 const registerContentReload = (
   server: ViteDevServer,
@@ -249,7 +269,9 @@ const registerContentReload = (
   const reload = (filePath: string) => {
     if (!isWritingMarkdownFile(contentDirectory, filePath)) return;
 
-    const virtualModule = server.moduleGraph.getModuleById(RESOLVED_VIRTUAL_MODULE_ID);
+    const virtualModule = server.moduleGraph.getModuleById(
+      RESOLVED_VIRTUAL_MODULE_ID,
+    );
     if (virtualModule) server.moduleGraph.invalidateModule(virtualModule);
 
     server.ws.send({ type: 'full-reload', path: '*' });
@@ -278,7 +300,10 @@ export const writingManifestPlugin = (): Plugin => {
     async load(id) {
       if (id !== RESOLVED_VIRTUAL_MODULE_ID) return undefined;
 
-      const manifest = await buildWritingManifest(config.root, contentDirectory);
+      const manifest = await buildWritingManifest(
+        config.root,
+        contentDirectory,
+      );
       manifest.files.forEach((filePath) => this.addWatchFile(filePath));
 
       return `export const posts = ${JSON.stringify(manifest.posts)};`;

@@ -114,15 +114,15 @@ export const StyledJob = styled.div`
   }
 
   @media (hover: none) {
-      font-size: 110%;
-      height: auto;
+    font-size: 110%;
+    height: auto;
 
-      span:not([data-language-text]) {
-        color: gray;
-      }
+    span:not([data-language-text]) {
+      color: gray;
+    }
 
-      .feature {
-        visibility: visible;
-      }
+    .feature {
+      visibility: visible;
+    }
   }
 `;

@@ -15,7 +15,11 @@ export const AcademicBackground: React.FC = () => {
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: 0.3, ease: 'easeIn', delay: 0.3 }}
-        style={{ ...DEFAULT_FLEX_CONTAINER_STYLES, flexDirection: 'column', width: '80%' }}
+        style={{
+          ...DEFAULT_FLEX_CONTAINER_STYLES,
+          flexDirection: 'column',
+          width: '80%',
+        }}
       >
         {eras.map((era: Era) => (
           <StyledEra href={era.url} key={era.id} target="_blank">

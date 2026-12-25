@@ -28,7 +28,11 @@ export const SectionButton: React.FC<SectionButtonProps> = ({
       <span className="navbar-item-title">
         <LanguageText>{localize(section.name)}</LanguageText>
       </span>
-      <FontAwesomeIcon className="section-icon" icon={section.icon} size="2xl" />
+      <FontAwesomeIcon
+        className="section-icon"
+        icon={section.icon}
+        size="2xl"
+      />
     </StyledSectionButton>
   );
 };

@@ -107,9 +107,7 @@ export const StyledVeilLayer = styled.div<StyledVeilLayerProps>`
     height: 0;
     visibility: hidden;
     transition: ${({ $isSettled }) =>
-      $isSettled
-        ? 'none'
-        : `width ${VEIL_TRANSITION_MS}ms ${VEIL_EASING}`};
+      $isSettled ? 'none' : `width ${VEIL_TRANSITION_MS}ms ${VEIL_EASING}`};
   }
 `;
 

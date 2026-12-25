@@ -37,39 +37,51 @@ export const Experience = () => {
       >
         {jobs.map((job: Job) => (
           <StyledJob key={job.id}>
-            {(!hasHover && selectedJob !== job.id) && <div
-              style={{
-                width: '50%',
-                display: 'flex',
-                justifyContent: 'center',
-                alignItems: 'center',
-              }}
-              className='plus'
-            >
-              <FontAwesomeIcon icon={faPlus} size="6x" className='plus-icon' onClick={() => setSelectedJob(job.id)} />
-            </div>}
-            {(hasHover || selectedJob === job.id) && <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.3, ease: 'easeIn', delay: 0.3 }}
-              style={{
-                width: '50%',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'center',
-                flexWrap: 'wrap',
-              }}
-              className={classNames({ 'features': true, 'selected': hasHover || selectedJob === job.id })}
-            >
-              {job.features.map((feature: string) => (
-                <StyledBadge key={`feature_${feature}`} className="feature">
-                  <a href={getFeatureURL(feature)} target="_blank">
-                    <LanguageText>{localize(feature)}</LanguageText>
-                  </a>
-                </StyledBadge>
-              ))}
-            </motion.div>}
+            {!hasHover && selectedJob !== job.id && (
+              <div
+                style={{
+                  width: '50%',
+                  display: 'flex',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                }}
+                className="plus"
+              >
+                <FontAwesomeIcon
+                  icon={faPlus}
+                  size="6x"
+                  className="plus-icon"
+                  onClick={() => setSelectedJob(job.id)}
+                />
+              </div>
+            )}
+            {(hasHover || selectedJob === job.id) && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.3, ease: 'easeIn', delay: 0.3 }}
+                style={{
+                  width: '50%',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'center',
+                  flexWrap: 'wrap',
+                }}
+                className={classNames({
+                  features: true,
+                  selected: hasHover || selectedJob === job.id,
+                })}
+              >
+                {job.features.map((feature: string) => (
+                  <StyledBadge key={`feature_${feature}`} className="feature">
+                    <a href={getFeatureURL(feature)} target="_blank">
+                      <LanguageText>{localize(feature)}</LanguageText>
+                    </a>
+                  </StyledBadge>
+                ))}
+              </motion.div>
+            )}
             <StyledJobInfo href={job.url} target="_blank" className="info">
               <hr />
               <span>
@@ -85,6 +97,6 @@ export const Experience = () => {
         ))}
         <Timeline />
       </motion.div>
-    </AnimatePresence >
+    </AnimatePresence>
   );
 };

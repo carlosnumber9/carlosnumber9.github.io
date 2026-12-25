@@ -10,6 +10,7 @@ Use Node.js 24.22.3 (`nvm use`) and npm 11.19.1. Install the locked dependencies
 with `npm ci`, start the development server with `npm start`, and run all tests
 with `npm test`. `npm run build` checks types and creates the production site.
 Run `npm run lint` to check JavaScript, TypeScript, React, and Hooks rules.
+Run `npm run format:check` to check formatting or `npm run format` to apply it.
 See [tooling decisions](docs/tooling.md) for compatibility constraints and
 intentional lint exceptions.
 

@@ -49,7 +49,9 @@ export const Writing: React.FC<SectionContentProps> = ({
 
     const lastOpenedSlug = lastOpenedSlugRef.current;
     if (lastOpenedSlug) {
-      listButtonRefs.current.get(lastOpenedSlug)?.focus({ preventScroll: true });
+      listButtonRefs.current
+        .get(lastOpenedSlug)
+        ?.focus({ preventScroll: true });
     }
 
     scrollContainer?.scrollTo({
@@ -84,7 +86,11 @@ export const Writing: React.FC<SectionContentProps> = ({
           </button>
 
           <header className="writing-article-header">
-            <h2 lang={selectedPost.language} ref={articleTitleRef} tabIndex={-1}>
+            <h2
+              lang={selectedPost.language}
+              ref={articleTitleRef}
+              tabIndex={-1}
+            >
               {selectedPost.title}
             </h2>
             <div className="writing-meta">
@@ -143,7 +149,8 @@ export const Writing: React.FC<SectionContentProps> = ({
                     lang={locale}
                     onClick={() => openPost(post.slug)}
                     ref={(element) => {
-                      if (element) listButtonRefs.current.set(post.slug, element);
+                      if (element)
+                        listButtonRefs.current.set(post.slug, element);
                       else listButtonRefs.current.delete(post.slug);
                     }}
                     type="button"

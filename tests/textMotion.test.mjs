@@ -33,9 +33,10 @@ test('micro-scale-fade exits, replaces once, then enters without overlap', async
     },
     new AbortController().signal,
   );
-  assert.deepEqual(calls.map(({ phase }) => phase), [
-    'exit', 'replace', 'cancel-exit', 'enter', 'cancel-enter',
-  ]);
+  assert.deepEqual(
+    calls.map(({ phase }) => phase),
+    ['exit', 'replace', 'cancel-exit', 'enter', 'cancel-enter'],
+  );
   const exit = calls[0];
   const enter = calls[3];
   assert.equal(exit.options.duration, 288);
@@ -54,8 +55,12 @@ test('an aborted transition never changes the language', async () => {
   const controller = new AbortController();
   controller.abort();
   await animateLanguageTextSwap(
-    () => { throw new Error('Must not read elements'); },
-    () => { throw new Error('Must not change language'); },
+    () => {
+      throw new Error('Must not read elements');
+    },
+    () => {
+      throw new Error('Must not change language');
+    },
     controller.signal,
   );
 });
@@ -65,18 +70,24 @@ test('aborting an active exit cancels animations and keeps the old language', as
   let cancelled = false;
   let changed = false;
   let rejectAnimation;
-  const finished = new Promise((_, reject) => { rejectAnimation = reject; });
+  const finished = new Promise((_, reject) => {
+    rejectAnimation = reject;
+  });
   const result = animateLanguageTextSwap(
-    () => [{
-      animate: () => ({
-        finished,
-        cancel: () => {
-          cancelled = true;
-          rejectAnimation(new Error('Cancelled'));
-        },
-      }),
-    }],
-    () => { changed = true; },
+    () => [
+      {
+        animate: () => ({
+          finished,
+          cancel: () => {
+            cancelled = true;
+            rejectAnimation(new Error('Cancelled'));
+          },
+        }),
+      },
+    ],
+    () => {
+      changed = true;
+    },
     controller.signal,
   );
   controller.abort();
@@ -88,8 +99,16 @@ test('aborting an active exit cancels animations and keeps the old language', as
 test('a failed animation still changes the language exactly once', async () => {
   let changes = 0;
   await animateLanguageTextSwap(
-    () => [{ animate: () => { throw new Error('Unsupported animation'); } }],
-    () => { changes += 1; },
+    () => [
+      {
+        animate: () => {
+          throw new Error('Unsupported animation');
+        },
+      },
+    ],
+    () => {
+      changes += 1;
+    },
     new AbortController().signal,
   );
   assert.equal(changes, 1);

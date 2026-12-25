@@ -21,15 +21,25 @@ export const useProjectVeilClip = (
 
     const updateClip = () => {
       const contentBounds = content.getBoundingClientRect();
-      const navbarBounds = content.querySelector('nav')?.getBoundingClientRect();
-      const visibleTop = Math.max(0, contentBounds.top, navbarBounds?.bottom ?? 0);
+      const navbarBounds = content
+        .querySelector('nav')
+        ?.getBoundingClientRect();
+      const visibleTop = Math.max(
+        0,
+        contentBounds.top,
+        navbarBounds?.bottom ?? 0,
+      );
       const exclusions: DOMRect[] = [];
 
       projects
         .querySelectorAll<HTMLElement>('[data-demo-ready="true"]')
         .forEach((card) => {
           const bounds = card.getBoundingClientRect();
-          const left = Math.max(0, contentBounds.left, bounds.left + card.clientLeft);
+          const left = Math.max(
+            0,
+            contentBounds.left,
+            bounds.left + card.clientLeft,
+          );
           const top = Math.max(visibleTop, bounds.top + card.clientTop);
           const right = Math.min(
             window.innerWidth,
@@ -51,22 +61,26 @@ export const useProjectVeilClip = (
       }
 
       if (exclusions.length > 0) {
-        document.querySelectorAll<HTMLElement>('[data-veil-layer]').forEach((layer) => {
-          const revealSize =
-            layer.dataset.veilMode === 'reveal'
-              ? layer.querySelector('.veil-reveal-size')?.getBoundingClientRect().width
-              : undefined;
-          const path = createVeilClipPath(
-            layer.getBoundingClientRect(),
-            exclusions,
-            revealSize,
-          );
-          if (clippedLayers.get(layer) === path) return;
+        document
+          .querySelectorAll<HTMLElement>('[data-veil-layer]')
+          .forEach((layer) => {
+            const revealSize =
+              layer.dataset.veilMode === 'reveal'
+                ? layer
+                    .querySelector('.veil-reveal-size')
+                    ?.getBoundingClientRect().width
+                : undefined;
+            const path = createVeilClipPath(
+              layer.getBoundingClientRect(),
+              exclusions,
+              revealSize,
+            );
+            if (clippedLayers.get(layer) === path) return;
 
-          layer.setAttribute('data-project-clip', 'true');
-          layer.style.clipPath = path;
-          clippedLayers.set(layer, path);
-        });
+            layer.setAttribute('data-project-clip', 'true');
+            layer.style.clipPath = path;
+            clippedLayers.set(layer, path);
+          });
       }
 
       animationFrame = window.requestAnimationFrame(updateClip);

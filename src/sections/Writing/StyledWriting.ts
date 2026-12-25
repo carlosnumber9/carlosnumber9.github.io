@@ -219,7 +219,8 @@ export const StyledWriting = styled.section`
     border: 1px solid rgba(205, 205, 205, 0.8);
     border-radius: 3px;
     background: rgba(255, 255, 255, 0.54);
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-family:
+      ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     font-size: 0.9em;
   }
 

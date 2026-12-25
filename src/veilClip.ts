@@ -8,7 +8,12 @@ interface Point {
   y: number;
 }
 
-const rectanglePoints = (left: number, top: number, right: number, bottom: number) => [
+const rectanglePoints = (
+  left: number,
+  top: number,
+  right: number,
+  bottom: number,
+) => [
   { x: left, y: top },
   { x: right, y: top },
   { x: right, y: bottom },
@@ -22,7 +27,7 @@ const clipPolygon = (points: Point[], distance: (point: Point) => number) => {
 
   for (const point of points) {
     const currentDistance = distance(point);
-    if ((previousDistance >= 0) !== (currentDistance >= 0)) {
+    if (previousDistance >= 0 !== currentDistance >= 0) {
       const fraction = previousDistance / (previousDistance - currentDistance);
       clipped.push({
         x: previous.x + fraction * (point.x - previous.x),
@@ -66,7 +71,10 @@ export const createVeilClipPath = (
     const bottom = Math.min(layer.height, exclusion.bottom - layer.top);
     if (right <= left || bottom <= top) continue;
 
-    const hole = clipPolygon(rectanglePoints(left, top, right, bottom), distance);
+    const hole = clipPolygon(
+      rectanglePoints(left, top, right, bottom),
+      distance,
+    );
     paths.push(polygonPath(hole));
   }
 

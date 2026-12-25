@@ -1,9 +1,8 @@
-
 export interface Skill {
-    id: string;
-    name: string;
-    icon: string;
-    anchor: string;
+  id: string;
+  name: string;
+  icon: string;
+  anchor: string;
 }
 
 export const skills: Skill[] = [
@@ -66,5 +65,5 @@ export const skills: Skill[] = [
     name: 'React Redux',
     icon: '/assets/redux.png',
     anchor: 'https://react-redux.js.org/',
-  }
+  },
 ];

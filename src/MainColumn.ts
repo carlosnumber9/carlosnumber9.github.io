@@ -17,11 +17,14 @@ export const MainColumn = styled.div`
   font-weight: 100;
   -webkit-font-smoothing: antialiased;
 
-  -webkit-box-shadow: 3px 0px 5px 0px rgba(156, 156, 156, 1),
+  -webkit-box-shadow:
+    3px 0px 5px 0px rgba(156, 156, 156, 1),
     -3px 0px 5px 0px rgba(156, 156, 156, 1);
-  -moz-box-shadow: 3px 0px 5px 0px rgba(156, 156, 156, 1),
+  -moz-box-shadow:
+    3px 0px 5px 0px rgba(156, 156, 156, 1),
     -3px 0px 5px 0px rgba(156, 156, 156, 1);
-  box-shadow: 3px 0px 5px 0px rgba(156, 156, 156, 1),
+  box-shadow:
+    3px 0px 5px 0px rgba(156, 156, 156, 1),
     -3px 0px 5px 0px rgba(156, 156, 156, 1);
 
   font-family: 'Oxygen', sans-serif;
@@ -138,5 +141,4 @@ export const MainColumn = styled.div`
       padding: 18px 0;
     }
   }
-
 `;
