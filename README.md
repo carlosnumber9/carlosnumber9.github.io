@@ -4,6 +4,12 @@ This is my portfolio website.
 
 For more information, check my profile bio. Thank you!
 
+## Development
+
+Use Node.js 24.22.3 (`nvm use`) and npm 11.19.1. Install the locked dependencies
+with `npm ci`, start the development server with `npm start`, and run all tests
+with `npm test`. `npm run build` checks types and creates the production site.
+
 ## Shareable URLs
 
 Link to a tab with `?section=experience`, `?section=academic-background`,
@@ -14,7 +20,7 @@ Direct links show the presentation card first, then scroll to the requested
 section after 500 ms. Tab and post navigation updates the URL without reloading;
 browser Back and Forward restore the corresponding view without the initial delay.
 
-Run the routing tests with `npm run test:routing` (Node.js 22.6+).
+Run the routing tests with `npm run test:routing`.
 
 ## Languages
 
@@ -37,4 +43,4 @@ immediately.
 
 Effect reference: https://github.com/pixel-point/animate-text/tree/main/skills/animate-text
 
-Run language tests with `npm run test:i18n` (Node.js 22.6+).
+Run language tests with `npm run test:i18n`.

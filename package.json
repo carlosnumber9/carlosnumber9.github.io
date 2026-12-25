@@ -3,6 +3,12 @@
   "homepage": "https://carlosnumber9.github.io/",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.22.3 <25",
+    "npm": ">=11.19.1 <12"
+  },
+  "packageManager": "npm@11.19.1",
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^6.1.0",
     "@fortawesome/free-brands-svg-icons": "^6.4.0",
@@ -19,8 +25,9 @@
     "start": "vite",
     "build": "npm run typecheck && vite build",
     "typecheck": "tsc --noEmit",
-    "test:routing": "node --experimental-strip-types --test tests/portfolioRoute.test.mjs",
-    "test:i18n": "node --experimental-strip-types --test tests/locale.test.mjs tests/textMotion.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "test:routing": "node --test tests/portfolioRoute.test.mjs",
+    "test:i18n": "node --test tests/locale.test.mjs tests/textMotion.test.mjs"
   },
   "eslintConfig": {
     "env": {
@@ -60,7 +67,7 @@
     ]
   },
   "devDependencies": {
-    "@types/node": "^20.19.39",
+    "@types/node": "^24.19.5",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "@types/styled-components": "^5.1.34",
@@ -77,7 +84,7 @@
     "remark-gfm": "^4.0.1",
     "remark-parse": "^11.0.0",
     "remark-rehype": "^11.1.2",
-    "typescript": "^5.9.3",
+    "typescript": "~6.0.3",
     "unified": "^11.0.5",
     "vite": "^6.4.6",
     "yaml": "^2.9.0"
