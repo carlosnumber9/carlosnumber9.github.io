@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Job } from '../../declarations';
 import { StyledJobInfo } from './StyledJobInfo';
@@ -12,6 +12,7 @@ import { faPlus } from '@fortawesome/free-solid-svg-icons';
 import classNames from 'classnames';
 import { useLanguage } from '../../i18n/LanguageProvider';
 import { LanguageText } from '../../i18n/LanguageText';
+import { focusExperienceDetails } from './focusExperienceDetails';
 
 const getFeatureURL = (text: string) =>
   `https://www.google.com/search?q=${text}`;
@@ -20,6 +21,14 @@ export const Experience = () => {
   const { localize, t } = useLanguage();
   const [selectedJob, setSelectedJob] = useState<string | null>(null);
   const hasHover = useMediaQuery({ query: '(hover: hover)' });
+  const pendingDetailsFocus = useRef(false);
+  const focusSelectedJobDetails = useCallback(
+    (details: HTMLDivElement | null) => {
+      focusExperienceDetails(details, pendingDetailsFocus);
+    },
+    [],
+  );
+
   return (
     <AnimatePresence>
       <motion.div
@@ -41,7 +50,10 @@ export const Experience = () => {
               <button
                 type="button"
                 aria-label={`${t('Show details for')} ${job.company}`}
-                onClick={() => setSelectedJob(job.id)}
+                onClick={() => {
+                  pendingDetailsFocus.current = true;
+                  setSelectedJob(job.id);
+                }}
                 style={{
                   width: '50%',
                   display: 'flex',
@@ -60,6 +72,7 @@ export const Experience = () => {
             )}
             {(hasHover || selectedJob === job.id) && (
               <motion.div
+                ref={!hasHover ? focusSelectedJobDetails : undefined}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
