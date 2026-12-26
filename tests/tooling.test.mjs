@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { dirname, resolve } from 'node:path';
 import { test } from 'node:test';
 import { parse } from 'yaml';
 
@@ -63,7 +66,43 @@ test('CI uses the declared runtime and checks changes before publishing', () => 
   assert.equal(workflow.env?.FORCE_JAVASCRIPT_ACTIONS_TO_NODE24, undefined);
 });
 
-test('Dependabot updates both ecosystems without silently upgrading TypeScript or Node type majors', () => {
+test('the official TypeScript 7 CLI matches its metadata and old direct lint packages are absent', () => {
+  const manifest = JSON.parse(read('package.json'));
+  assert.match(manifest.devDependencies.typescript, /^\^7\.\d+\.\d+$/);
+  const dependencies = {
+    ...manifest.dependencies,
+    ...manifest.devDependencies,
+    ...manifest.optionalDependencies,
+    ...manifest.peerDependencies,
+  };
+  for (const [name, version] of Object.entries(dependencies)) {
+    assert.doesNotMatch(version, /^npm:typescript(?:@|$)/, name);
+  }
+  for (const name of [
+    '@eslint/js',
+    '@eslint-react/eslint-plugin',
+    'eslint',
+    'eslint-plugin-react-hooks',
+    'globals',
+    'typescript-eslint',
+  ]) {
+    assert.ok(!Object.hasOwn(dependencies, name), name);
+  }
+
+  const require = createRequire(import.meta.url);
+  const packagePath = require.resolve('typescript/package.json');
+  const compiler = JSON.parse(readFileSync(packagePath, 'utf8'));
+  assert.equal(compiler.name, 'typescript');
+  assert.match(compiler.version, /^7\.\d+\.\d+$/);
+  const version = execFileSync(
+    process.execPath,
+    [resolve(dirname(packagePath), compiler.bin.tsc), '--version'],
+    { encoding: 'utf8' },
+  );
+  assert.equal(version.trim(), `Version ${compiler.version}`);
+});
+
+test('Dependabot updates both ecosystems while holding Node type majors', () => {
   const config = parse(read('.github/dependabot.yml'));
   assert.equal(config.version, 2);
   assert.deepEqual(
@@ -74,16 +113,12 @@ test('Dependabot updates both ecosystems without silently upgrading TypeScript o
   assert.ok(
     npm.ignore.some(
       (entry) =>
-        entry['dependency-name'] === 'typescript' &&
-        entry.versions.includes('>=6.1.0'),
+        entry['dependency-name'] === '@types/node' &&
+        entry['update-types']?.includes('version-update:semver-major'),
     ),
   );
   assert.ok(
-    npm.ignore.some(
-      (entry) =>
-        entry['dependency-name'] === '@types/node' &&
-        entry['update-types'].includes('version-update:semver-major'),
-    ),
+    !npm.ignore.some((entry) => entry['dependency-name'] === 'typescript'),
   );
   assert.deepEqual(npm.groups.vite.patterns, ['vite', '@vitejs/plugin-react']);
   assert.deepEqual(npm.groups.lint.patterns, ['oxlint']);

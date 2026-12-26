@@ -10,7 +10,8 @@ Use Node.js 24.22.3 (`nvm use`) and npm 11.19.1. Install the locked dependencies
 with `npm ci`, start the development server with `npm start`, and run all tests
 with `npm test`. `npm run build` checks types and creates the production site.
 Run `npm run lint` for Oxlint's JavaScript, TypeScript, React, and Hooks rules,
-and `npm run typecheck` for the separate TypeScript compiler check.
+and `npm run typecheck` for the separate check with the official TypeScript 7.1
+compiler.
 Run `npm run format:check` to check formatting or `npm run format` to apply it.
 See [tooling decisions](docs/tooling.md) for compatibility constraints and
 intentional lint exceptions.
@@ -18,7 +19,7 @@ intentional lint exceptions.
 Every push and pull request runs dependency auditing, formatting, lint, tests
 and a production build. Only successful builds on `master` deploy to GitHub
 Pages. Dependabot proposes weekly npm and pinned GitHub Actions updates.
-TypeScript 6.1+ and Node type majors are held for explicit compatibility review.
+Node type majors are held for explicit compatibility review with Node 24.
 
 ## Shareable URLs
 

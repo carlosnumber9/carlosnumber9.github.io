@@ -3,8 +3,9 @@
 ## Supported environment
 
 Node.js 24.22.3 and npm 11.19.1 are the reproducible development and CI baseline.
-The Node types follow the runtime's major. Native type stripping runs the tests;
-it does not replace the production TypeScript check.
+The Node types follow the runtime's major. Node runs the `.mjs` tests directly
+and strips types from imported TypeScript modules without using the installed
+compiler to run them. This does not type-check the project.
 
 ## Browser and bundler targets
 
@@ -69,10 +70,15 @@ The old timer and `flushSync` rules do not have native equivalents. The
 translated DOM text between the exit and entry phases of a native Web
 Animations sequence.
 
-## TypeScript 7
+## TypeScript 7.1
 
-TypeScript stays on the 6.0 patch line during the lint migration. The old
-TypeScript ESLint 8.77 parser supported TypeScript `>=4.8.4 <6.1.0`.
-Oxlint's selected rules no longer depend on that parser or its TypeScript API.
-The dependabot hold stays in place until the compiler upgrade is reviewed
-separately.
+The project uses the official `typescript` npm package, with no npm alias or
+second TypeScript 6 installation. `npm run typecheck` runs `tsc --noEmit` for
+the full project configured by `tsconfig.json`, and the production build runs
+that check before bundling.
+
+The Oxlint migration was validated on TypeScript 6 first. Removing the old
+TypeScript ESLint parser removed its compiler API version constraint, so the
+compiler could be upgraded separately without changing compiler options or
+application source. Dependabot can propose TypeScript updates again; the
+`@types/node` major hold still keeps Node types aligned with Node 24.
