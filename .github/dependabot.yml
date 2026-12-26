@@ -21,12 +21,7 @@ updates:
       vite:
         patterns: ['vite', '@vitejs/plugin-react']
       lint:
-        patterns:
-          - eslint
-          - '@eslint/*'
-          - '@eslint-react/*'
-          - eslint-plugin-react-hooks
-          - typescript-eslint
+        patterns: ['oxlint']
       maintenance:
         patterns: ['*']
         update-types: [minor, patch]

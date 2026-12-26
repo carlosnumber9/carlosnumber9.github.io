@@ -11,6 +11,9 @@ test('CI uses the declared runtime and checks changes before publishing', () => 
   const nodeVersion = read('.nvmrc').trim();
   assert.equal(manifest.engines.node, `>=${nodeVersion} <25`);
   assert.equal(manifest.devDependencies['@types/node'].split('.')[0], '^24');
+  assert.equal(manifest.scripts.lint, 'oxlint --deny-warnings .');
+  assert.equal(manifest.scripts.typecheck, 'tsc --noEmit');
+  assert.equal(manifest.scripts['format:check'], 'prettier . --check');
   const workflow = parse(read('.github/workflows/deploy.yml'));
   assert.ok(!Object.hasOwn(workflow, 'concurrency'));
   for (const trigger of ['push', 'pull_request', 'workflow_dispatch']) {
@@ -83,4 +86,5 @@ test('Dependabot updates both ecosystems without silently upgrading TypeScript o
     ),
   );
   assert.deepEqual(npm.groups.vite.patterns, ['vite', '@vitejs/plugin-react']);
+  assert.deepEqual(npm.groups.lint.patterns, ['oxlint']);
 });
